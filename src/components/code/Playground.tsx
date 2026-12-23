@@ -1,11 +1,13 @@
-import { Eye, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
+import { Eye, MessageSquareText, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react';
 import { recordRun, recordVisualise } from '../../engine/rewards';
 import { t } from '../../i18n';
 import { runAsync, type PascalErrorData, type PascalWarning, type RunResult, type Segment } from '../../pascal';
+import { Modal } from '../ui/primitives';
 import { CodeEditor, type CodeEditorHandle } from './CodeEditor';
 import { Console } from './Console';
 import { ErrorCard, WarningList } from './ErrorCard';
+import { ExplainView } from './ExplainView';
 import { Visualizer } from './Visualizer';
 
 export interface PlaygroundHandle {
@@ -29,6 +31,8 @@ interface Props {
   footer?: ReactNode;
   editorLabel?: string;
   consoleMinHeight?: number;
+  /** Hide "Explain the code" where it would give an answer away. */
+  noExplain?: boolean;
   /** Error line from an external check (e.g. test compile). */
   externalError?: PascalErrorData | null;
 }
@@ -36,7 +40,7 @@ interface Props {
 type Status = 'idle' | 'running' | 'done' | 'error' | 'stopped';
 
 export const Playground = forwardRef<PlaygroundHandle, Props>(function Playground(
-  { initialCode, resetCode, presetInputs, onCodeChange, minLines = 10, lab, layout = 'stack', actions, footer, editorLabel, consoleMinHeight, externalError },
+  { initialCode, resetCode, presetInputs, onCodeChange, minLines = 10, lab, layout = 'stack', actions, footer, editorLabel, consoleMinHeight, externalError, noExplain },
   ref,
 ) {
   const [code, setCodeState] = useState(initialCode);
@@ -47,6 +51,8 @@ export const Playground = forwardRef<PlaygroundHandle, Props>(function Playgroun
   const [warnings, setWarnings] = useState<PascalWarning[]>([]);
   const [lastRun, setLastRun] = useState<{ code: string; result: RunResult } | null>(null);
   const [showViz, setShowViz] = useState(false);
+  const [explaining, setExplaining] = useState(false);
+  const closeExplain = useCallback(() => setExplaining(false), []);
   const editor = useRef<CodeEditorHandle>(null);
   const stopRef = useRef(false);
   const inputResolver = useRef<((v: string | null) => void) | null>(null);
@@ -195,6 +201,12 @@ export const Playground = forwardRef<PlaygroundHandle, Props>(function Playgroun
           <Eye size={16} /> <span className="hide-sm">{t('code.show')}</span>
           <span className="show-sm">Steps</span>
         </button>
+        {!noExplain && (
+          <button type="button" className="btn btn-sm btn-explain" onClick={() => setExplaining(true)} title="Read what each line does">
+            <MessageSquareText size={16} /> <span className="hide-sm">{t('code.explain')}</span>
+            <span className="show-sm">Explain</span>
+          </button>
+        )}
         {actions}
         <span className="spacer" />
         <button type="button" className="icon-btn" onClick={clearOutput} aria-label={t('code.clear')} title={t('code.clear')}>
@@ -222,6 +234,20 @@ export const Playground = forwardRef<PlaygroundHandle, Props>(function Playgroun
           {footer}
         </div>
       </div>
+      {explaining && (
+        <Modal label={t('code.explain')} onClose={closeExplain} wide>
+          <div className="stack">
+            <h2>What each line does</h2>
+            <ExplainView
+              code={code}
+              onShowError={(l) => {
+                setExplaining(false);
+                setTimeout(() => editor.current?.focusLine(l), 0);
+              }}
+            />
+          </div>
+        </Modal>
+      )}
       {showViz && lastRun && (
         <div className="viz-modal" role="dialog" aria-modal="true" aria-label="Show me what happened">
           <div className="viz-modal-inner">

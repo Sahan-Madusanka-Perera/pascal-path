@@ -4,7 +4,7 @@ import { pas } from './util';
 /** Example programs for the Code Lab — taken from the tute (source of truth). */
 export const EXAMPLES: CodeExample[] = [
   {
-    id: 'hello', title: 'Hello World', topic: 'intro', description: 'Your first program (§1.2).',
+    id: 'hello', title: 'Hello World', topic: 'intro', description: 'Your first program (tute 1.2).',
     code: pas`
 program HelloWorld;
 begin
@@ -14,7 +14,7 @@ end.
 `,
   },
   {
-    id: 'datatypes', title: 'All data types together', topic: 'datatypes', description: 'string, integer, real, boolean and char (§4.6).',
+    id: 'datatypes', title: 'All data types together', topic: 'datatypes', description: 'string, integer, real, boolean and char (tute 4.6).',
     code: pas`
 program DataTypesDemo;
 var
@@ -42,7 +42,7 @@ end.
 `,
   },
   {
-    id: 'variable', title: 'A variable changing', topic: 'variables', description: 'The box stays, the value changes (§5.1).',
+    id: 'variable', title: 'A variable changing', topic: 'variables', description: 'The box stays, the value changes (tute 5.1).',
     code: pas`
 program VariableExample;
 var
@@ -60,7 +60,7 @@ end.
 `,
   },
   {
-    id: 'constants', title: 'Constants — circle area', topic: 'variables', description: 'Using PI as a constant (§5.2).',
+    id: 'constants', title: 'Constants: circle area', topic: 'variables', description: 'Using PI as a constant (tute 5.2).',
     code: pas`
 program ConstantExample;
 const
@@ -81,7 +81,7 @@ end.
 `,
   },
   {
-    id: 'input', title: 'Reading input', topic: 'io', description: 'readln with different data types (§6.2).',
+    id: 'input', title: 'Reading input', topic: 'io', description: 'readln with different data types (tute 6.2).',
     code: pas`
 program InputDemo;
 var
@@ -107,7 +107,7 @@ end.
 `,
   },
   {
-    id: 'divmod', title: 'div and mod', topic: 'arithmetic', description: 'Quotient and remainder (§7.1).',
+    id: 'divmod', title: 'div and mod', topic: 'arithmetic', description: 'Quotient and remainder (tute 7.1).',
     code: pas`
 program DivMod;
 var
@@ -127,7 +127,7 @@ end.
 `,
   },
   {
-    id: 'calculator', title: 'Simple calculator', topic: 'arithmetic', description: 'Arithmetic with real numbers (§7.1.1).',
+    id: 'calculator', title: 'Simple calculator', topic: 'arithmetic', description: 'Arithmetic with real numbers (tute 7.1.1).',
     code: pas`
 program SimpleCalculator;
 var
@@ -154,7 +154,7 @@ end.
 `,
   },
   {
-    id: 'comparison', title: 'Comparison operators', topic: 'relational', description: 'Comparisons give TRUE or FALSE (§7.2).',
+    id: 'comparison', title: 'Comparison operators', topic: 'relational', description: 'Comparisons give TRUE or FALSE (tute 7.2).',
     code: pas`
 program ComparisonDemo;
 var
@@ -170,7 +170,7 @@ end.
 `,
   },
   {
-    id: 'and', title: 'AND — can you drive?', topic: 'logical', description: 'Both conditions must be TRUE (§7.3.1).',
+    id: 'and', title: 'AND: can you drive?', topic: 'logical', description: 'Both conditions must be TRUE (tute 7.3.1).',
     code: pas`
 program AndExample;
 var
@@ -190,7 +190,7 @@ end.
 `,
   },
   {
-    id: 'or', title: 'OR — weekend checker', topic: 'logical', description: 'At least one condition TRUE (§7.3.2).',
+    id: 'or', title: 'OR: weekend checker', topic: 'logical', description: 'At least one condition TRUE (tute 7.3.2).',
     code: pas`
 program OrExample;
 var
@@ -207,7 +207,7 @@ end.
 `,
   },
   {
-    id: 'ifelse', title: 'Pass or fail', topic: 'if', description: 'IF...ELSE (§8.2).',
+    id: 'ifelse', title: 'Pass or fail', topic: 'if', description: 'IF...ELSE (tute 8.2).',
     code: pas`
 program IfElse;
 var
@@ -224,7 +224,7 @@ end.
 `,
   },
   {
-    id: 'grades', title: 'Grade calculator', topic: 'elseif', description: 'IF...ELSE IF...ELSE (§8.3).',
+    id: 'grades', title: 'Grade calculator', topic: 'elseif', description: 'IF...ELSE IF...ELSE (tute 8.3).',
     code: pas`
 program GradeCalculator;
 var
@@ -247,7 +247,7 @@ end.
 `,
   },
   {
-    id: 'menu', title: 'Menu with CASE', topic: 'case', description: 'Choosing from many values (§8.5).',
+    id: 'menu', title: 'Menu with CASE', topic: 'case', description: 'Choosing from many values (tute 8.5).',
     code: pas`
 program MenuSystem;
 var
@@ -273,7 +273,7 @@ end.
 `,
   },
   {
-    id: 'countdown', title: 'Countdown', topic: 'for', description: 'FOR...DOWNTO (§9.1.2).',
+    id: 'countdown', title: 'Countdown', topic: 'for', description: 'FOR...DOWNTO (tute 9.1.2).',
     code: pas`
 program Countdown;
 var
@@ -287,7 +287,7 @@ end.
 `,
   },
   {
-    id: 'table', title: 'Multiplication table', topic: 'for', description: 'A FOR loop with input (§9.1.3).',
+    id: 'table', title: 'Multiplication table', topic: 'for', description: 'A FOR loop with input (tute 9.1.3).',
     code: pas`
 program MultiplicationTable;
 var
@@ -303,7 +303,7 @@ end.
 `,
   },
   {
-    id: 'sumavg', title: 'Sum and average of 5 numbers', topic: 'for', description: 'Accumulating a total in a loop (§9.1.4).',
+    id: 'sumavg', title: 'Sum and average of 5 numbers', topic: 'for', description: 'Accumulating a total in a loop (tute 9.1.4).',
     code: pas`
 program SumAndAverage;
 var
@@ -327,7 +327,7 @@ end.
 `,
   },
   {
-    id: 'password', title: 'Password checker', topic: 'while', description: 'WHILE until the right password (§9.2.1).',
+    id: 'password', title: 'Password checker', topic: 'while', description: 'WHILE until the right password (tute 9.2.1).',
     code: pas`
 program PasswordChecker;
 var
@@ -349,7 +349,7 @@ end.
 `,
   },
   {
-    id: 'repeat', title: 'Positive number validation', topic: 'repeat', description: 'REPEAT...UNTIL (§9.3).',
+    id: 'repeat', title: 'Positive number validation', topic: 'repeat', description: 'REPEAT...UNTIL (tute 9.3).',
     code: pas`
 program RepeatExample;
 var
@@ -368,7 +368,7 @@ end.
 `,
   },
   {
-    id: 'whilevsrepeat', title: 'WHILE vs REPEAT', topic: 'repeat', description: 'One prints nothing, one prints once (§9.4).',
+    id: 'whilevsrepeat', title: 'WHILE vs REPEAT', topic: 'repeat', description: 'One prints nothing, one prints once (tute 9.4).',
     code: pas`
 program WhileVsRepeat;
 var
@@ -392,7 +392,7 @@ end.
 `,
   },
   {
-    id: 'chart', title: 'Multiplication chart', topic: 'nested', description: 'Nested FOR loops (§10.1).',
+    id: 'chart', title: 'Multiplication chart', topic: 'nested', description: 'Nested FOR loops (tute 10.1).',
     code: pas`
 program MultiplicationChart;
 var
@@ -408,7 +408,7 @@ end.
 `,
   },
   {
-    id: 'stars', title: 'Star pattern', topic: 'nested', description: 'Pattern printing (§10.2).',
+    id: 'stars', title: 'Star pattern', topic: 'nested', description: 'Pattern printing (tute 10.2).',
     code: pas`
 program StarPattern;
 var
@@ -424,7 +424,7 @@ end.
 `,
   },
   {
-    id: 'evens', title: 'Even numbers', topic: 'nested', description: 'IF inside a FOR loop (§10.3).',
+    id: 'evens', title: 'Even numbers', topic: 'nested', description: 'IF inside a FOR loop (tute 10.3).',
     code: pas`
 program EvenNumbers;
 var
@@ -440,7 +440,7 @@ end.
 `,
   },
   {
-    id: 'stats', title: 'Grade statistics', topic: 'nested', description: 'Counters, totals and averages (§10.4).',
+    id: 'stats', title: 'Grade statistics', topic: 'nested', description: 'Counters, totals and averages (tute 10.4).',
     code: pas`
 program GradeStatistics;
 var
@@ -487,7 +487,7 @@ end.
 `,
   },
   {
-    id: 'atm', title: 'Simple ATM', topic: 'programs', description: 'A complete program: repeat + case (§11.1). PIN is 1234.',
+    id: 'atm', title: 'Simple ATM', topic: 'programs', description: 'A complete program: repeat + case (tute 11.1). PIN is 1234.',
     code: pas`
 program SimpleATM;
 var
@@ -556,7 +556,7 @@ end.
 `,
   },
   {
-    id: 'guess', title: 'Number guessing game', topic: 'programs', description: 'Nested repeat loops (§11.2). The secret number is 42.',
+    id: 'guess', title: 'Number guessing game', topic: 'programs', description: 'Nested repeat loops (tute 11.2). The secret number is 42.',
     code: pas`
 program GuessingGame;
 var
@@ -598,7 +598,7 @@ end.
 `,
   },
   {
-    id: 'report', title: 'Student report card', topic: 'programs', description: 'Totals, averages and grades (§11.3).',
+    id: 'report', title: 'Student report card', topic: 'programs', description: 'Totals, averages and grades (tute 11.3).',
     code: pas`
 program ReportCard;
 var
@@ -660,7 +660,7 @@ end.
 `,
   },
   {
-    id: 'arrayassign', title: 'Assigning array elements', topic: 'arrays', description: 'Manual assignments (§15.4).',
+    id: 'arrayassign', title: 'Assigning array elements', topic: 'arrays', description: 'Manual assignments (tute 15.4).',
     code: pas`
 program ArrayAssignDemo;
 var
@@ -681,7 +681,7 @@ end.
 `,
   },
   {
-    id: 'arrayloop', title: 'Printing an array with loops', topic: 'arrayloops', description: 'The best way to print arrays (§15.5).',
+    id: 'arrayloop', title: 'Printing an array with loops', topic: 'arrayloops', description: 'The best way to print arrays (tute 15.5).',
     code: pas`
 program PrintArrayDemo;
 var
@@ -705,7 +705,7 @@ end.
 `,
   },
   {
-    id: 'ictmarks', title: 'ICT marks: maximum and average', topic: 'arrayloops', description: 'A classic exam program (§15.6), shortened to 5 students.',
+    id: 'ictmarks', title: 'ICT marks: maximum and average', topic: 'arrayloops', description: 'A classic exam program (tute 15.6), shortened to 5 students.',
     code: pas`
 program ICTMarks;
 var
@@ -738,7 +738,7 @@ end.
 `,
   },
   {
-    id: 'procs', title: 'Circle with procedures', topic: 'procedures', description: 'var and value parameters (§16.5).',
+    id: 'procs', title: 'Circle with procedures', topic: 'procedures', description: 'var and value parameters (tute 16.5).',
     code: pas`
 program ProcedureCircle;
 const
@@ -776,7 +776,7 @@ end.
 `,
   },
   {
-    id: 'funcs', title: 'Circle with functions', topic: 'functions', description: 'Functions return values (§16.6).',
+    id: 'funcs', title: 'Circle with functions', topic: 'functions', description: 'Functions return values (tute 16.6).',
     code: pas`
 program FunctionCircle;
 const

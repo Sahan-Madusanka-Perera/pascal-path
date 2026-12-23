@@ -29,18 +29,19 @@ const mod: UnitModule = {
         {
           kind: 'concept',
           title: 'Every value has a type',
-          body: `A **data type** tells Pascal what kind of value a variable can hold — like saying "this box can only hold toys" or "this box can only hold books".
+          body: `A **data type** tells Pascal what kind of value a variable can hold, like saying "this box can only hold toys" or "this box can only hold books".
 
-- \`integer\` — whole numbers: \`16\`, \`-5\`, \`450\`
-- \`real\` — decimal numbers: \`5.8\`, \`87.5\`
-- \`char\` — exactly **one** character: \`'A'\`
-- \`string\` — text: \`'Kamal Perera'\`
-- \`boolean\` — only \`TRUE\` or \`FALSE\``,
+- \`integer\`: whole numbers: \`16\`, \`-5\`, \`450\`
+- \`real\`: decimal numbers: \`5.8\`, \`87.5\`
+- \`char\`: exactly **one** character: \`'A'\`
+- \`string\`: text: \`'Kamal Perera'\`
+- \`boolean\`: only \`TRUE\` or \`FALSE\``,
         },
         { kind: 'visual', title: 'Sort the values into boxes', body: 'Each box (data type) only accepts one kind of value.', visual: 'data-boxes' },
         {
           kind: 'example',
           title: 'All five types together',
+          body: 'One variable of each type. Read `:=` as "becomes": it puts a value into the box. The next topic is all about it.',
           code: pas`
 program DataTypesDemo;
 var
@@ -175,7 +176,7 @@ Think of your water bottle: the bottle (variable) stays the same, but the amount
 You store a value with the **assignment operator** \`:=\` (read it as "becomes"):`,
           code: 'score := 10;   { score becomes 10 }',
         },
-        { kind: 'visual', title: 'Watch the box change', visual: 'variable-box' },
+        { kind: 'visual', title: 'Watch the box change', body: 'Four lines put a value into the same box. Watch what happens to the value that was there before.', visual: 'variable-box' },
         {
           kind: 'watch',
           title: 'Watch it run',
@@ -368,7 +369,7 @@ readln(variable);     { waits for input }
 writeln('Result: ', variable);
 writeln;              { empty line }
 `,
-        mistakes: ['Using writeln for prompts (the answer appears on the next line — not wrong, but untidy).', "Forgetting the comma between items: `writeln('Age' age)`", 'Typing letters when the program reads an integer causes a runtime error.'],
+        mistakes: ['Using writeln for prompts (the answer appears on the next line: not wrong, but untidy).', "Forgetting the comma between items: `writeln('Age' age)`", 'Typing letters when the program reads an integer causes a runtime error.'],
         examPoints: ['Know the difference between write and writeln.', 'Be able to predict exactly how output appears on screen.'],
         keyTerms: [
           { term: 'writeln', def: 'Print, then move to a new line.' },
@@ -431,7 +432,7 @@ end.
     },
     {
       id: 'dt-5', topic: 'datatypes', type: 'spot', difficulty: 'easy', skill: 'coding',
-      objective: 'char needs quotes', prompt: 'Click the line with the mistake.',
+      objective: 'char needs quotes', prompt: 'Press the line with the mistake.',
       code: pas`
 program Grades;
 var
@@ -441,7 +442,7 @@ begin
   writeln('Grade: ', grade);
 end.
 `,
-      lines: [5], hints: ['How is a single character written in Pascal?'], explanation: "`grade := A;` should be `grade := 'A';` — characters need single quotes.",
+      lines: [5], hints: ['How is a single character written in Pascal?'], explanation: "`grade := A;` should be `grade := 'A';` because characters need single quotes.",
     },
     {
       id: 'dt-6', topic: 'datatypes', type: 'fix', difficulty: 'practice', skill: 'coding',
@@ -460,7 +461,7 @@ begin
 end.
 `,
       tests: [{ expect: ['Kamal 16 72.5'] }],
-      hints: ['Run it and read the first error.', 'Strings need single quotes.', '72.5 is not a whole number — which type should average be?'],
+      hints: ['Run it and read the first error.', 'Strings need single quotes.', '72.5 is not a whole number. Which type should average be?'],
       solution: pas`
 program Student;
 var
@@ -539,7 +540,7 @@ end.
       id: 'dt-10', topic: 'datatypes', type: 'mcq', difficulty: 'challenge', skill: 'concept', exam: true,
       objective: 'char vs string', prompt: "Which assignment is **invalid** if `c` is declared as `char`?",
       codeOptions: true, options: ["c := 'B';", "c := '7';", "c := 'AB';", "c := ' ';"], answer: 2,
-      why: ['One character — valid.', "'7' is one character — valid.", '', 'A space is one character — valid.'],
+      why: ['One character, so it is valid.', "'7' is one character, so it is valid.", '', 'A space is one character, so it is valid.'],
       hints: ['How many characters can a char hold?'], explanation: "`'AB'` has two characters, so it is a string, not a char.",
     },
     // ---------- variables
@@ -617,7 +618,7 @@ end.
       objective: 'Variables vs constants', prompt: 'Which value should be declared as a **constant**?',
       options: ['A student\'s marks', 'The number of days in a week', 'A running total', 'The user\'s name'], answer: 1,
       why: ['Marks differ for each student.', '', 'A total keeps changing.', 'It depends on who uses the program.'],
-      hints: ['Which one never changes?'], explanation: 'Days in a week is always 7 — perfect for a constant.',
+      hints: ['Which one never changes?'], explanation: 'Days in a week is always 7, so it is perfect for a constant.',
     },
     {
       id: 'var-7', topic: 'variables', type: 'output', difficulty: 'challenge', skill: 'problem', exam: true,
@@ -802,7 +803,7 @@ begin
 end.
 `,
       tests: [{ inputs: ['70', '85', '90'], expect: ['Total: 245', 'Average: 81.67'] }, { inputs: ['50', '50', '51'], expect: ['Total: 151', 'Average: 50.33'] }],
-      hints: ['Read the three marks with readln.', 'avg := total / 3; — the result is real.', 'Print avg with :0:2.'],
+      hints: ['Read the three marks with readln.', 'avg := total / 3; The result is real.', 'Print avg with :0:2.'],
       solution: pas`
 program ThreeMarks;
 var
@@ -929,7 +930,7 @@ end.
 `,
         tests: [{ inputs: ['Dilini', '2010'], exact: '==== ID CARD ====\nName: Dilini\nAge in 2026: 16\n=================' }],
         requires: [{ pattern: 'YEAR\\s*-', message: 'Calculate the age using the constant YEAR.' }],
-        hints: ['Age is YEAR - born.', "Don't print input prompts in this stage — the output must match the card exactly."],
+        hints: ['Age is YEAR - born.', "Don't print input prompts in this part. The output must match the card exactly."],
         solution: pas`
 program Card;
 const

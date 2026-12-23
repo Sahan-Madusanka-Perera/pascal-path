@@ -80,7 +80,7 @@ begin
 end.
 `,
           tests: [{ inputs: ['5'], expect: ['Positive'], reject: ['Not'] }, { inputs: ['-3'], expect: ['Not positive'] }, { inputs: ['0'], expect: ['Not positive'] }],
-          hints: ['if n > 0 then', "writeln('Positive') — no semicolon here because else follows", "else writeln('Not positive');"],
+          hints: ['if n > 0 then', "writeln('Positive') with no semicolon, because else follows", "else writeln('Not positive');"],
           solution: pas`
 program Sign;
 var
@@ -278,7 +278,7 @@ else
   writeln('Invalid choice!');
 end;
 `,
-          callout: { kind: 'tip', text: 'A case statement ends with its own `end;` — even though there is no `begin`.' },
+          callout: { kind: 'tip', text: 'A case statement ends with its own `end;` even though there is no `begin`.' },
         },
         {
           kind: 'example',
@@ -405,7 +405,7 @@ end.
     },
     {
       id: 'if-3', topic: 'if', type: 'spot', difficulty: 'easy', skill: 'coding', exam: true,
-      objective: 'Semicolon before else', prompt: 'Click the line that causes the error.',
+      objective: 'Semicolon before else', prompt: 'Press the line that causes the error.',
       code: pas`
 program Check;
 var
@@ -583,7 +583,7 @@ else writeln('F');
     },
     {
       id: 'ei-4', topic: 'elseif', type: 'output', difficulty: 'practice', skill: 'problem', exam: true,
-      objective: 'Missing begin-end', prompt: 'What does this print? (Look carefully at the indentation — Pascal ignores it!)',
+      objective: 'Missing begin-end', prompt: 'What does this print? (Look carefully at the indentation. Pascal ignores it!)',
       code: pas`
 program Trap;
 var
@@ -695,7 +695,7 @@ end.
     },
     {
       id: 'ei-8', topic: 'elseif', type: 'spot', difficulty: 'challenge', skill: 'coding',
-      objective: 'Matching begin/end', prompt: 'This program won\'t run. Click the line where the problem starts.',
+      objective: 'Matching begin/end', prompt: 'This program won\'t run. Press the line where the problem starts.',
       code: pas`
 program Match;
 var
@@ -780,7 +780,7 @@ end.
       objective: 'When to use case', prompt: 'Which situation is **best** handled with a `case` statement?',
       options: ['Checking if marks are between 40 and 100', 'Choosing an action from a menu option 1, 2, 3 or 4', 'Checking if age >= 18 and has a licence', 'Comparing two real numbers'], answer: 1,
       why: ['Ranges with and are easier with if.', '', 'Combined conditions need if.', 'Case labels can\'t be real numbers.'],
-      hints: ['Case compares one variable with fixed values.'], explanation: 'A menu compares one integer with a few fixed values — perfect for case.',
+      hints: ['Case compares one variable with fixed values.'], explanation: 'A menu compares one integer with a few fixed values, so case fits well.',
     },
     {
       id: 'case-5', topic: 'case', type: 'match', difficulty: 'practice', skill: 'concept',
@@ -828,7 +828,7 @@ end.
     },
     {
       id: 'case-7', topic: 'case', type: 'spot', difficulty: 'practice', skill: 'coding',
-      objective: 'case errors', prompt: 'Click the line with the mistake.',
+      objective: 'case errors', prompt: 'Press the line with the mistake.',
       code: pas`
 program Level;
 var

@@ -412,7 +412,7 @@ end.
       {
         label: '(a)', marks: 1,
         prompt: 'Which data type is most suitable for storing the Fahrenheit value? Why?',
-        model: 'real — because the calculation uses / and can produce a decimal value (e.g. 98.6).',
+        model: 'real, because the calculation uses / and can produce a decimal value (e.g. 98.6).',
         points: ['real, with reason (decimal result / uses division)'],
       },
       {

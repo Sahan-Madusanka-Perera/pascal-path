@@ -268,6 +268,7 @@ function CodeTaskView({ q, onAnswer, grade, onSubmit, reveal }: QuestionViewProp
         </div>
       )}
       <Playground
+        noExplain={q.type === 'fix'}
         initialCode={initial}
         onCodeChange={(code) => onAnswer({ type: q.type as 'fix' | 'write', code })}
         minLines={Math.max(8, initial.split('\n').length + 2)}

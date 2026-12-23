@@ -20,7 +20,7 @@ function viewAt(trace: Snapshot[], k: number): View {
     return {
       justRan: 0,
       next: s.line,
-      notes: [{ line: 0, kind: 'info', text: 'The program is about to start. Pascal has made a box for every variable.' }],
+      notes: [{ line: 0, kind: 'info', text: s.frames.some((f) => f.vars.length) ? 'The program is about to start. Pascal has made a box for every variable.' : 'The program is about to start.' }],
       frames: s.frames,
       outLen: s.outLen,
       done: !!s.done,

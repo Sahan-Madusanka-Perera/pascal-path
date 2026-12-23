@@ -67,6 +67,7 @@ export const en = {
   'code.reset': 'Reset',
   'code.clear': 'Clear',
   'code.show': 'Show me what happened',
+  'code.explain': 'Explain the code',
   'code.output': 'Output',
   'code.inputPlaceholder': 'Type input and press Enter',
   'code.waitingInput': 'Your program is waiting for input…',

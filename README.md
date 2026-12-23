@@ -9,7 +9,7 @@ No accounts: progress is stored in the browser, with export/import for moving de
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # interpreter + content verification (331 tests)
+npm test           # interpreter + content verification (339 tests)
 npm run build      # static site in dist/
 ```
 
@@ -19,7 +19,7 @@ npm run build      # static site in dist/
 |---|---|
 | **Learn** | Learning map of 9 units / 24 topics. Each topic: lesson → practice → challenge → mastery check → 5-minute revision page. |
 | **Lessons** | Concept cards, 15 interactive visuals (div/mod sweets, truth table, if-flowchart, array train, compiler vs interpreter…), runnable examples, "watch it run" animations, try-it tasks, quick checks. |
-| **Code Lab** | Editor + console with interactive `readln`, every program from the tute, saved programs, **Show me what happened** step-by-step visualiser. |
+| **Code Lab** | Editor + console with interactive `readln`, every program from the tute, saved programs, **Show me what happened** step-by-step visualiser, **Explain the code** (a plain sentence for each line). |
 | **Practice** | 10 question types (choose, predict output, fill code, spot the bug, fix the bug, write code, arrange code, trace table, match, sort). Progressive hints, "explain this concept", "similar example", "why is my answer wrong?". Missed questions come back; weak areas are detected. |
 | **Challenges** | Daily challenge, 8 boss battles (multi-stage programs), 5 mini-games. |
 | **Exam Ready** | Readiness score (concepts / coding / problem solving / exam), timed practice, 25-question mock exams with review, structured Paper II questions (code auto-marked, theory self-marked against marking points). |
@@ -34,6 +34,7 @@ src/
   content/       All learning content as typed data (no content in components).
     units/       One file per unit: topics (lessons + revision), question bank, boss.
     examples.ts  Code Lab programs from the tute.
+    extra.ts     Beyond the syllabus (Revision tab, labelled as not in the exam).
     exam.ts      Structured questions.  revision.ts  mistakes / differences / patterns.
   engine/        Store (localStorage), grading, mastery & readiness, XP/levels/streaks,
                  achievements, session builder, procedural generators, help provider.

@@ -61,7 +61,7 @@ writeln('Blast off!');
         {
           kind: 'concept',
           title: 'Several statements: begin…end',
-          body: 'Like `if`, a loop repeats only **one** statement. Wrap several in `begin … end`. This program also keeps a **running total** — start it at 0 before the loop!',
+          body: 'Like `if`, a loop repeats only **one** statement. Wrap several in `begin … end`. This program also keeps a **running total**. Start it at 0 before the loop.',
           code: pas`
 sum := 0;
 for i := 1 to 5 do
@@ -165,7 +165,7 @@ end;
         {
           kind: 'watch',
           title: 'Watch the condition',
-          body: 'Watch the condition get checked every round — and the final check that stops the loop.',
+          body: 'Watch the condition get checked every round, and the final check that stops the loop.',
           code: pas`
 program WhileExample;
 var
@@ -184,7 +184,7 @@ end.
         {
           kind: 'concept',
           title: 'Danger: infinite loops',
-          body: 'If nothing inside the loop changes the condition, it runs **forever**. Try running this — Pascal will stop it and explain what happened.',
+          body: 'If nothing inside the loop changes the condition, it runs **forever**. Run this one. Pascal will stop it and explain what happened.',
           code: pas`
 count := 1;
 while count <= 5 do
@@ -230,7 +230,7 @@ end.
 `,
           tests: [{ exact: '1\n2\n4\n8\n16\n32\n64' }],
           requires: [{ pattern: '\\bwhile\\b', message: 'Use a while loop.' }],
-          hints: ['while n < 100 do', 'Inside: writeln(n); then n := n * 2; — wrapped in begin…end.'],
+          hints: ['while n < 100 do', 'Inside: writeln(n); then n := n * 2; both inside begin…end.'],
           solution: pas`
 program Doubling;
 var
@@ -248,7 +248,7 @@ end.
       ],
       revision: {
         what: 'A while loop repeats while its condition is TRUE, checking the condition before each round.',
-        why: 'Use it when the number of repetitions depends on data — like waiting for a correct password.',
+        why: 'Use it when the number of repetitions depends on data, like waiting for a correct password.',
         syntax: pas`
 while condition do
 begin
@@ -304,8 +304,8 @@ begin
 end.
 `,
         },
-        { kind: 'visual', title: 'while vs repeat', body: 'Same start value, two loops. Slide x to 10 and run both.', visual: 'while-vs-repeat' },
-        { kind: 'visual', title: 'Which loop should I use?', visual: 'loop-kinds' },
+        { kind: 'visual', title: 'while vs repeat', body: 'Two loops with the same start value. Run both with x = 10 and see which one still prints. Then slide x down and try again.', visual: 'while-vs-repeat' },
+        { kind: 'visual', title: 'Which loop should I use?', body: 'Press each loop to compare them.', visual: 'loop-kinds' },
         { kind: 'check', question: 'rp-3' },
         {
           kind: 'try',
@@ -342,7 +342,7 @@ end.
       ],
       revision: {
         what: 'repeat…until runs its body, then checks the condition, stopping when the condition is TRUE.',
-        why: 'Perfect when something must happen at least once — like asking for input and checking it.',
+        why: 'Perfect when something must happen at least once, like asking for input and checking it.',
         syntax: pas`
 repeat
   statement1;
@@ -529,7 +529,7 @@ end.
       fixedTop: ['program Evens;', 'var i : integer;', 'begin'], fixedBottom: ['end.'],
       lines: ['  for i := 1 to 5 do', '    writeln(i * 2);'], distractors: ['    writeln(i + 2);'],
       tests: [{ exact: '2\n4\n6\n8\n10' }],
-      hints: ['i goes 1..5 — what calculation turns that into 2..10?'], explanation: 'i × 2 gives 2, 4, 6, 8, 10.',
+      hints: ['i goes 1..5. What calculation turns that into 2..10?'], explanation: 'i × 2 gives 2, 4, 6, 8, 10.',
     },
     // ---------- while
     {
@@ -553,7 +553,7 @@ end.
     },
     {
       id: 'wh-2', topic: 'while', type: 'spot', difficulty: 'practice', skill: 'coding', exam: true,
-      objective: 'Infinite loop', prompt: 'This loop never stops. Click the line that should change but doesn\'t (or is missing a change).',
+      objective: 'Infinite loop', prompt: 'This loop never stops. Press the line that should change but doesn\'t (or is missing a change).',
       code: pas`
 program Forever;
 var
@@ -698,9 +698,9 @@ end.
     {
       id: 'wh-8', topic: 'while', type: 'mcq', difficulty: 'easy', skill: 'concept', exam: true,
       objective: 'When to use while', prompt: 'When is a `while` loop a better choice than a `for` loop?',
-      options: ['When you know exactly how many times to repeat', 'When you don\'t know in advance how many times to repeat', 'When you want to count down', 'Never — they are identical'], answer: 1,
+      options: ['When you know exactly how many times to repeat', 'When you don\'t know in advance how many times to repeat', 'When you want to count down', 'Never, they are identical'], answer: 1,
       why: ['That\'s a for loop.', '', 'for…downto counts down.', 'They are used in different situations.'],
-      hints: ['Think of the password checker.'], explanation: 'while repeats until a condition changes — the number of rounds isn\'t known in advance.',
+      hints: ['Think of the password checker.'], explanation: 'while repeats until a condition changes, so the number of rounds isn\'t known in advance.',
     },
     // ---------- repeat
     {
@@ -834,8 +834,8 @@ end.
       id: 'rp-8', topic: 'repeat', type: 'mcq', difficulty: 'challenge', skill: 'concept', exam: true,
       objective: 'Convert while to repeat', prompt: 'Which `repeat` loop prints the same as `x := 1; while x <= 3 do begin writeln(x); x := x + 1; end;`?', codeOptions: true,
       options: ['x := 1;\nrepeat\n  writeln(x);\n  x := x + 1;\nuntil x <= 3;', 'x := 1;\nrepeat\n  writeln(x);\n  x := x + 1;\nuntil x > 3;', 'x := 1;\nrepeat\n  x := x + 1;\n  writeln(x);\nuntil x > 3;', 'x := 0;\nrepeat\n  writeln(x);\nuntil x > 3;'], answer: 1,
-      why: ['until x <= 3 is TRUE after the first round, so it stops after printing 1.', '', 'This prints 2, 3, 4.', 'x never changes — infinite loop.'],
-      hints: ['repeat stops when the condition is TRUE — the opposite of while.'], explanation: 'The until condition is the opposite of the while condition: `x > 3`.',
+      why: ['until x <= 3 is TRUE after the first round, so it stops after printing 1.', '', 'This prints 2, 3, 4.', 'x never changes, so this is an infinite loop.'],
+      hints: ['repeat stops when the condition is TRUE, the opposite of while.'], explanation: 'The until condition is the opposite of the while condition: `x > 3`.',
     },
   ],
   boss: {
@@ -843,7 +843,7 @@ end.
     unit: 'u5',
     title: 'The Number Cruncher',
     emoji: 'bot',
-    story: 'A robot guards the maths lab and only opens the door for programmers who can tame loops. Defeat it in three rounds.',
+    story: 'The maths teacher wants a small tool that counts, adds and prints tables. Build it in three parts, all with loops.',
     stages: [
       {
         title: 'Countdown sequence',

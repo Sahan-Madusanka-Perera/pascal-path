@@ -104,7 +104,7 @@ begin
 end.
 `,
           tests: [{ exact: '*\n**\n***\n****' }],
-          hints: ['Outer loop: i from 1 to 4 (rows).', 'Inner loop: j from 1 to i — the row number decides how many stars.', 'writeln; after the inner loop.'],
+          hints: ['Outer loop: i from 1 to 4 (rows).', 'Inner loop: j from 1 to i. The row number decides how many stars.', 'writeln; after the inner loop.'],
           solution: pas`
 program Stars;
 var
@@ -169,9 +169,9 @@ end.
           title: 'How to build a program',
           body: `Big problems are solved in small steps:
 
-1. **Input** — what data do I need? (\`readln\`)
-2. **Process** — what calculations or decisions? (\`:=\`, \`if\`, loops)
-3. **Output** — what should be shown? (\`writeln\`)
+1. **Input**: what data do I need? (\`readln\`)
+2. **Process**: what calculations or decisions? (\`:=\`, \`if\`, loops)
+3. **Output**: what should be shown? (\`writeln\`)
 
 Write a little, run it, check it, then add more.`,
         },
@@ -222,9 +222,9 @@ end.
           kind: 'concept',
           title: 'Debugging like a pro',
           body: `When something goes wrong:
-1. **Read the error message** — it tells you the line.
+1. **Read the error message**. It tells you the line.
 2. Look for: missing \`;\`, unmatched \`begin\`/\`end\`, wrong names, \`=\` instead of \`:=\`.
-3. If the output is wrong, use **writeln** to print variables and check your logic — or use **Show me what happened** to watch every step.
+3. If the output is wrong, use **writeln** to print variables and check your logic, or press **Show me what happened** to see every step.
 4. Comment out parts with \`{ }\` to find which part causes the problem.`,
           callout: { kind: 'tip', text: 'Errors are your teachers, not your enemies. Every programmer makes them.' },
         },
@@ -449,7 +449,7 @@ for i := 1 to 2 do
     },
     {
       id: 'nest-8', topic: 'nested', type: 'spot', difficulty: 'practice', skill: 'coding',
-      objective: 'Same counter in both loops', prompt: 'This nested loop doesn\'t work. Click the line with the bug.',
+      objective: 'Same counter in both loops', prompt: 'This nested loop doesn\'t work. Press the line with the bug.',
       code: pas`
 program Grid;
 var
@@ -481,7 +481,7 @@ end.
     },
     {
       id: 'prog-2', topic: 'programs', type: 'spot', difficulty: 'easy', skill: 'coding', exam: true,
-      objective: 'Find a syntax error', prompt: 'Click the line with the mistake.',
+      objective: 'Find a syntax error', prompt: 'Press the line with the mistake.',
       code: pas`
 program Area;
 var
@@ -497,7 +497,7 @@ end.
     },
     {
       id: 'prog-3', topic: 'programs', type: 'spot', difficulty: 'practice', skill: 'problem', exam: true,
-      objective: 'Find a logic error', prompt: 'This program runs, but the average is wrong. Click the line with the logic error.',
+      objective: 'Find a logic error', prompt: 'This program runs, but the average is wrong. Press the line with the logic error.',
       code: pas`
 program Avg3;
 var
@@ -555,7 +555,7 @@ begin
 end
 `,
       tests: [{ inputs: ['5'], expect: ['Positive'] }, { inputs: ['-2'], expect: ['Negative'] }, { inputs: ['0'], expect: ['Zero'] }],
-      hints: ['Run it — fix the first error, run again.', 'Check: heading, quotes, semicolon before else, and the end.'],
+      hints: ['Run it, fix the first error, then run it again.', 'Check: heading, quotes, semicolon before else, and the end.'],
       solution: pas`
 program Sign;
 var
@@ -620,7 +620,7 @@ end.
     unit: 'u6',
     title: 'The ATM Showdown',
     emoji: 'banknote',
-    story: 'The bank\'s ATM program has been wiped! Rebuild it piece by piece: check the PIN, run the menu, and keep the balance right.',
+    story: 'The bank\'s ATM program was deleted by mistake. Build it again piece by piece: check the PIN, run the menu, and keep the balance right.',
     stages: [
       {
         title: 'PIN check',

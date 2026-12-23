@@ -70,8 +70,8 @@ end.
           title: 'Parameters: giving a procedure data',
           body: `**Parameters** pass values into a procedure.
 
-- **Value parameter** \`(r : real)\` — the procedure gets a **copy**. Changes stay inside.
-- **var parameter** \`(var r : real)\` — the procedure works on the **caller's own variable**. Changes go back out.`,
+- **Value parameter** \`(r : real)\`: the procedure gets a **copy**. Changes stay inside.
+- **var parameter** \`(var r : real)\`: the procedure works on the **caller's own variable**. Changes go back out.`,
           code: pas`
 procedure GetData(var r : real);   { fills in the caller's variable }
 begin
@@ -456,7 +456,7 @@ end.
     },
     {
       id: 'proc-8', topic: 'procedures', type: 'spot', difficulty: 'practice', skill: 'coding',
-      objective: 'Where to declare', prompt: 'This program won\'t run. Click the line where the problem starts.',
+      objective: 'Where to declare', prompt: 'This program won\'t run. Press the line where the problem starts.',
       code: pas`
 program Wrong;
 begin
@@ -498,7 +498,7 @@ end.
     },
     {
       id: 'fn-3', topic: 'functions', type: 'spot', difficulty: 'practice', skill: 'coding', exam: true,
-      objective: 'No return statement', prompt: 'Click the line that is not valid Pascal.',
+      objective: 'No return statement', prompt: 'Press the line that is not valid Pascal.',
       code: pas`
 program Doubles;
 
@@ -550,8 +550,8 @@ end.
       id: 'fn-6', topic: 'functions', type: 'mcq', difficulty: 'practice', skill: 'concept', exam: true,
       objective: 'Choose procedure or function', prompt: 'Which task is best written as a **function**?',
       options: ['Printing a menu', 'Reading 10 marks into an array', 'Calculating the average of three numbers', 'Printing a line of stars'], answer: 2,
-      why: ['Printing is a job — a procedure.', 'Reading input is a job — a procedure.', '', 'Printing is a job — a procedure.'],
-      hints: ['Which one produces a value?'], explanation: 'An average is a value you want back — perfect for a function.',
+      why: ['Printing is a job, so use a procedure.', 'Reading input is a job, so use a procedure.', '', 'Printing is a job, so use a procedure.'],
+      hints: ['Which one produces a value?'], explanation: 'An average is a value you want back, so use a function.',
     },
     {
       id: 'fn-7', topic: 'functions', type: 'write', difficulty: 'challenge', skill: 'problem', exam: true,

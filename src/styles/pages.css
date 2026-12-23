@@ -2217,6 +2217,9 @@
   background: var(--success-soft);
   color: var(--success-ink);
 }
+.rev-topic {
+  grid-template-columns: minmax(0, 1fr);
+}
 .rev-head {
   display: grid;
   gap: 6px;
@@ -2233,6 +2236,7 @@
 }
 .rev-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .rev-block h2 {
@@ -2473,6 +2477,7 @@
 }
 .sq-part {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 18px;
   border-radius: var(--r-lg);

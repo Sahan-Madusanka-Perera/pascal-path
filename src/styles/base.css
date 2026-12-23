@@ -162,6 +162,15 @@ textarea,
   font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
+/* Long code in a sentence may wrap on a phone instead of widening the page. */
+@media (max-width: 520px) {
+  .rich .ic,
+  .rev-block .ic {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Browser surfaces carry the palette too. */
 html {
   scrollbar-color: var(--border-strong) transparent;

@@ -79,9 +79,9 @@ function localWhyWrong(q: Question, a: Answer, g: Grade): string {
       return `Row ${r + 1}, column \`${q.columns[col]}\` isn't right. Go through the code one line at a time and update only the variable that changes on that line.${q.rows[r].some(isGiven) ? ` (Row ${r + 1} already gives you: ${q.rows[r].filter(isGiven).map(givenText).join(', ')}.)` : ''}`;
     }
     case 'match':
-      return 'Some pairs are mismatched (shown in red). Tap a left item to re-pair it.';
+      return 'Some pairs are mismatched (shown in red). Press an item on the left to pair it again.';
     case 'categorize':
-      return 'Some items are in the wrong group (shown in red). Tap one to pick it up and choose a different group.';
+      return 'Some items are in the wrong group (shown in red). Press one to pick it up and choose a different group.';
   }
 }
 
