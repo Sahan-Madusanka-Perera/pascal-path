@@ -241,6 +241,7 @@ function TryStep({ step, setCanContinue }: { step: Extract<LessonStep, { kind: '
         <Rich text={step.body} />
       </div>
       <Playground
+        noExplain={hasTests}
         ref={pg}
         initialCode={step.starter}
         minLines={Math.max(8, step.starter.split('\n').length + 2)}

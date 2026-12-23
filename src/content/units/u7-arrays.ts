@@ -25,7 +25,7 @@ const mod: UnitModule = {
         {
           kind: 'concept',
           title: 'Too many variables!',
-          body: `To store the marks of 35 students you could write \`m1, m2, m3, … m35\` — but that's impractical.
+          body: `To store the marks of 35 students you could write \`m1, m2, m3, … m35\`, but that is too much work.
 
 An **array** stores many values of the **same type** under **one name**. Each value (element) is found by its **index** (position number).`,
         },
@@ -66,7 +66,7 @@ end.
           body: `- Elements are stored **next to each other** (sequentially)
 - All elements have the **same data type**
 - You can access **any** element directly: \`marks[7]\` (random access)
-- \`array[0..4]\` and \`array[1..5]\` both have **5** elements — only the indexes differ
+- \`array[0..4]\` and \`array[1..5]\` both have **5** elements. Only the indexes differ
 - Arrays work perfectly with **loops**`,
           callout: { kind: 'exam', text: 'Size of an array = last index − first index + 1.' },
         },
@@ -236,7 +236,7 @@ max := a[1];
 for i := 2 to n do
   if a[i] > max then max := a[i];
 `,
-        mistakes: ['Loop range doesn\'t match the array range → index out of range.', 'Starting max at 0 (fails if all values are negative) — start with the first element.', 'Printing student numbers from 0 when the index starts at 0 (use i + 1).'],
+        mistakes: ['Loop range doesn\'t match the array range → index out of range.', 'Starting max at 0 (fails if all values are negative). Start with the first element.', 'Printing student numbers from 0 when the index starts at 0 (use i + 1).'],
         examPoints: ['Know the max/min/total/average patterns by heart.', 'Reverse printing uses downto.'],
         keyTerms: [{ term: 'Traversal', def: 'Visiting every element of an array, usually with a loop.' }],
         mini: 'al-1',
@@ -285,13 +285,13 @@ end.
         { text: 'Elements are accessed using an index', category: 0 },
         { text: 'An array can mix integers and strings', category: 1 },
         { text: '`array[0..4]` and `array[1..5]` have the same number of elements', category: 0 },
-        { text: 'You must read the elements in order — no random access', category: 1 },
+        { text: 'You must read the elements in order. You cannot jump to one', category: 1 },
       ],
       hints: ['Think about the train: same carts, numbered, any cart can be visited.'], explanation: 'Arrays hold one data type, use indexes, and allow direct (random) access.',
     },
     {
       id: 'arr-5', topic: 'arrays', type: 'spot', difficulty: 'practice', skill: 'coding', exam: true,
-      objective: 'Index out of range', prompt: 'This program crashes while running. Click the line that causes it.',
+      objective: 'Index out of range', prompt: 'This program crashes while running. Press the line that causes it.',
       code: pas`
 program Crash;
 var
@@ -566,7 +566,7 @@ for i := 1 to 4 do
     unit: 'u7',
     title: 'The Class Results Board',
     emoji: 'school',
-    story: 'Term test marks for a whole class need processing before the parents\' meeting. Use arrays to tame the data!',
+    story: 'The term test marks of a whole class must be ready before the parents\' meeting. Store them in arrays and work out the results.',
     stages: [
       {
         title: 'Store and list',
@@ -609,7 +609,7 @@ begin
 end.
 `,
         tests: [{ inputs: ['40', '50', '60', '70', '80'], expect: ['Average: 60.00', 'Above average: 2'] }, { inputs: ['10', '10', '10', '10', '90'], expect: ['Average: 26.00', 'Above average: 1'] }],
-        hints: ['You need the average before you can count — that is why the marks are stored in an array.', 'Second loop: if m[i] > avg then count := count + 1;'],
+        hints: ['You need the average before you can count. That is why the marks are stored in an array.', 'Second loop: if m[i] > avg then count := count + 1;'],
         solution: pas`
 program AboveAvg;
 var

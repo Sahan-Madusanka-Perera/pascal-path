@@ -27,7 +27,7 @@ const mod: UnitModule = {
       title: 'Your First Program',
       short: 'What Pascal is and the shape of every program',
       source: 'Tute §1',
-      minutes: 8,
+      minutes: 12,
       objectives: [
         'Say what a program is and why we learn Pascal',
         'Name the parts of a Pascal program',
@@ -37,21 +37,40 @@ const mod: UnitModule = {
         {
           kind: 'concept',
           title: 'A program is a list of instructions',
-          body: `Computers are fast but they only do **exactly** what they are told. A **program** is a list of instructions that tells the computer what to do, step by step.
+          body: `Think of making tea. You boil the water, put in the tea leaves, wait, then pour. If you mix up the order, you do not get tea.
 
-**Pascal** is a programming language created by **Niklaus Wirth in 1970**. It is named after the French mathematician **Blaise Pascal**.`,
-          callout: { kind: 'tip', text: 'Pascal uses English-like words such as `begin`, `end`, `if` and `then`, which makes it a great first language.' },
+A **program** is the same: a list of instructions that the computer follows, one after another, from top to bottom. The computer is fast, but it only does **exactly** what the list says.
+
+We write the list in a **programming language**. Yours is **Pascal**.`,
+          callout: { kind: 'tip', text: 'You do not need to know anything before this lesson. If something looks strange, keep going: each part is explained when you need it.' },
+        },
+        {
+          kind: 'example',
+          title: 'Here is a real program',
+          body: 'It has one instruction: put some words on the screen. Guess what you will see, then press **Run**.',
+          code: pas`
+program First;
+begin
+  writeln('I can program!');
+end.
+`,
+          notes: [
+            { line: 1, text: 'The name of the program. Here it is called First.' },
+            { line: 2, text: 'The instructions start here.' },
+            { line: 3, text: '`writeln` means "write a line". It puts the words between the quotes on the screen.' },
+            { line: 4, text: 'The program ends here, with a full stop.' },
+          ],
         },
         {
           kind: 'visual',
           title: 'Every program has the same shape',
-          body: 'Tap each part to see what it does.',
+          body: 'These are the parts of a program. Press each one to see what it does. You do not need to remember them yet.',
           visual: 'program-anatomy',
         },
         {
           kind: 'example',
-          title: 'Your first program',
-          body: 'This program prints two lines. Press **Run** to try it.',
+          title: 'Two instructions',
+          body: 'This program has two instructions, so it prints two lines. Which line comes first?',
           code: HELLO,
           notes: [
             { line: 1, text: 'The program heading gives the program a name and ends with ;' },
@@ -61,6 +80,12 @@ const mod: UnitModule = {
           ],
         },
         {
+          kind: 'watch',
+          title: 'Watch the computer read it',
+          body: 'The computer reads one line at a time. Press the **>** arrow to move one step, and look at two places: the line it is on, and the screen.',
+          code: HELLO,
+        },
+        {
           kind: 'concept',
           title: 'Two tiny symbols that matter',
           body: `- The **semicolon** \`;\` separates one instruction from the next.
@@ -68,6 +93,13 @@ const mod: UnitModule = {
 
 Text that should be printed goes inside **single quotes**: \`'Hello'\`.`,
           callout: { kind: 'mistake', text: 'Forgetting the full stop after the final `end` is one of the most common mistakes. Pascal will refuse to run the program.' },
+        },
+        {
+          kind: 'try',
+          title: 'Break it on purpose',
+          body: 'Every programmer sees error messages every day. They are help, not a telling-off.\n\nDelete the full stop after `end` and press **Run**. Read what Pascal says and which line it points to. Then put the full stop back and run it again.',
+          starter: HELLO,
+          hints: [],
         },
         { kind: 'check', question: 'intro-2' },
         {
@@ -106,6 +138,14 @@ end.
 `,
         },
         { kind: 'check', question: 'intro-4' },
+        {
+          kind: 'concept',
+          title: 'Where Pascal comes from',
+          body: `Pascal was created by **Niklaus Wirth in 1970**. It is named after the French mathematician **Blaise Pascal**.
+
+It uses English-like words such as \`begin\`, \`end\`, \`if\` and \`then\`, which makes it a good first language.`,
+          callout: { kind: 'exam', text: 'The exam can ask who created Pascal and who it is named after. Remember both names.' },
+        },
       ],
       revision: {
         what: 'A program is a set of instructions. Pascal (Niklaus Wirth, 1970) is a structured, high-level language.',
@@ -164,7 +204,7 @@ Identifiers are used to name:
         {
           kind: 'example',
           title: 'Not case-sensitive',
-          body: 'All three spellings below mean the **same** variable.',
+          body: 'All the spellings of `total` below mean the **same** variable. You will learn `var` and `:=` in Unit 2. For now, only look at the spelling.',
           code: pas`
 program SameName;
 var
@@ -246,7 +286,7 @@ var
         {
           kind: 'concept',
           title: "Pascal's VIP words",
-          body: `**Reserved words** already have a special meaning and job in Pascal. They are "VIP" words — you can't use them as names for your own variables.
+          body: `**Reserved words** already have a special meaning and job in Pascal. They are "VIP" words, so you can't use them as names for your own variables.
 
 Some you have already met: \`program\`, \`begin\`, \`end\`, \`var\`.`,
         },
@@ -259,12 +299,12 @@ Some you have already met: \`program\`, \`begin\`, \`end\`, \`var\`.`,
 \`div\` \`mod\` \`and\` \`or\` \`not\` \`true\` \`false\`
 \`integer\` \`real\` \`string\` \`char\` \`boolean\`
 \`array\` \`procedure\` \`function\``,
-          callout: { kind: 'tip', text: 'In the code editor, reserved words are coloured purple so you can spot them.' },
+          callout: { kind: 'tip', text: 'In the code editor, most reserved words are **purple** and the data types are blue, so you can spot them.' },
         },
         {
           kind: 'example',
           title: 'Spot the reserved words',
-          body: 'Every purple word below is a reserved word. Everything else is a name chosen by the programmer (or a built-in command like `writeln`).',
+          body: 'The **purple** words are reserved words. `integer` is reserved too: it names a data type. `day` is a name the programmer chose, and `writeln` is a built-in command.\n\nYou will learn `var` and `:=` in Unit 2 and `if` in Unit 4. For now, only look at the words.',
           code: pas`
 program Weekend;
 var
@@ -336,7 +376,7 @@ end.
       answer: 1,
       why: ['`end;` is used for inner blocks, not the end of the whole program.', '', 'A colon is used in declarations like `age : integer`.', 'Pascal needs a signal that the program is complete.'],
       hints: ['It tells Pascal "the program is complete".', 'It is the same symbol that ends a sentence.'],
-      explanation: 'The program ends with `end.` — the full stop tells Pascal the program is complete.',
+      explanation: 'The program ends with `end.` The full stop tells Pascal the program is complete.',
     },
     {
       id: 'intro-3', topic: 'intro', type: 'output', difficulty: 'easy', skill: 'problem',
@@ -364,7 +404,7 @@ end.
     {
       id: 'intro-5', topic: 'intro', type: 'spot', difficulty: 'practice', skill: 'coding',
       objective: 'Find a missing full stop',
-      prompt: 'This program will not run. Click the line with the mistake.',
+      prompt: 'This program will not run. Press the line with the mistake.',
       code: pas`
 program Mistake;
 begin
@@ -374,7 +414,7 @@ end
 `,
       lines: [5],
       hints: ['Look at how the program finishes.', 'What should come after the last end?'],
-      explanation: 'Line 5 should be `end.` — the final `end` needs a full stop.',
+      explanation: 'Line 5 should be `end.` because the final `end` needs a full stop.',
     },
     {
       id: 'intro-6', topic: 'intro', type: 'fix', difficulty: 'practice', skill: 'coding',
@@ -533,7 +573,7 @@ program Hello[[0]]
       id: 'id-3', topic: 'identifiers', type: 'mcq', difficulty: 'easy', skill: 'concept', exam: true,
       objective: 'Know that Pascal is not case-sensitive',
       prompt: 'In Pascal, are `Total` and `TOTAL` the same identifier?',
-      options: ['Yes — Pascal is not case-sensitive', 'No — capital letters make them different', 'Only if declared as a constant', 'Only inside writeln'],
+      options: ['Yes, Pascal is not case-sensitive', 'No, capital letters make them different', 'Only if declared as a constant', 'Only inside writeln'],
       answer: 0,
       why: ['', 'That is true in some languages (like C or Python), but not in Pascal.', 'Case doesn\'t matter for any identifier.', 'Case doesn\'t matter anywhere in Pascal names.'],
       hints: ['Remember rule 6.'],
@@ -567,7 +607,7 @@ program Hello[[0]]
     {
       id: 'id-6', topic: 'identifiers', type: 'spot', difficulty: 'practice', skill: 'coding',
       objective: 'Find an invalid identifier in code',
-      prompt: 'One variable name is invalid. Click its line.',
+      prompt: 'One variable name is invalid. Press its line.',
       code: pas`
 program Students;
 var
@@ -621,8 +661,8 @@ end.
         '`var1`, `var`, `variable`',
       ],
       answer: 1,
-      why: ['`_count` starts with an underscore — identifiers must start with a letter.', '', '`2sum` starts with a digit.', '`var` is a reserved word.'],
-      hints: ['Check every name in each group — one bad name ruins the group.'],
+      why: ['`_count` starts with an underscore, but identifiers must start with a letter.', '', '`2sum` starts with a digit.', '`var` is a reserved word.'],
+      hints: ['Check every name in each group. One bad name ruins the group.'],
       explanation: 'Only `total2`, `Grade_A` and `averageMarks` all follow every rule.',
     },
     {
@@ -633,7 +673,7 @@ end.
       options: ['x', 'n1', 'studentCount', 's'],
       answer: 2,
       why: ['Valid, but doesn\'t say what it stores.', 'Valid, but meaningless.', '', 'Too short to understand.'],
-      hints: ['All are valid — which one explains itself?'],
+      hints: ['All are valid. Which one explains itself?'],
       explanation: '`studentCount` tells the reader exactly what the value means.',
     },
     {
@@ -664,7 +704,7 @@ end.
       answer: 1,
       why: ['A programmer-chosen name.', '', 'A programmer-chosen name.', 'A programmer-chosen name.'],
       hints: ['Which word marks the start of the instructions?'],
-      explanation: '`begin` is a reserved word — it marks the start of a block of statements.',
+      explanation: '`begin` is a reserved word. It marks the start of a block of statements.',
     },
     {
       id: 'rw-2', topic: 'reserved', type: 'categorize', difficulty: 'easy', skill: 'concept', exam: true,
@@ -690,7 +730,7 @@ end.
       prompt: 'What happens if you declare `var end : integer;`?',
       options: ['It works normally', 'Pascal gives an error', 'The program ends immediately', 'end becomes 0'],
       answer: 1,
-      why: ['Reserved words can\'t be used as names.', '', 'Nothing runs — it won\'t even compile.', 'It never gets a value — it is an error.'],
+      why: ['Reserved words can\'t be used as names.', '', 'Nothing runs. It won\'t even compile.', 'It never gets a value. It is an error.'],
       hints: ['Can a VIP word be used as an ordinary name?'],
       explanation: '`end` is a reserved word, so Pascal reports an error.',
     },
@@ -736,7 +776,7 @@ end.
     {
       id: 'rw-6', topic: 'reserved', type: 'spot', difficulty: 'easy', skill: 'coding',
       objective: 'Find a reserved word used as a variable',
-      prompt: 'Click the line that will cause an error.',
+      prompt: 'Press the line that will cause an error.',
       code: pas`
 program Shop;
 var
@@ -781,7 +821,7 @@ end.
     unit: 'u1',
     title: 'The Welcome Sign',
     emoji: 'signpost',
-    story: 'The school needs a welcome sign for its new computer lab — and the old program is broken. Fix and build it to win!',
+    story: 'The new computer lab needs a welcome sign on its screen. Print the banner, repair the old program and add your own message.',
     stages: [
       {
         title: 'Print the banner',

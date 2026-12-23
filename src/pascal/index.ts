@@ -3,3 +3,5 @@ export type { RunResult, RunOptions, Snapshot, FrameView, VarView, Segment, Comp
 export { explainError, PascalError } from './errors';
 export type { PascalErrorData, PascalWarning, FriendlyError } from './errors';
 export type { Note } from './interpreter';
+export { explainProgram } from './explain';
+export type { LineNotes } from './explain';

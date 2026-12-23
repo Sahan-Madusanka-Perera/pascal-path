@@ -3,7 +3,7 @@ import { CodeBlock } from '../code/CodeBlock';
 
 /**
  * Renders the tiny content markup used in src/content:
- * `code`, **bold**, *italic*, "- " bullets, blank line = new paragraph, ```code fences```.
+ * `code`, **bold**, *italic*, "- " bullets, "1. " steps, blank line = new paragraph, ```code fences```.
  */
 export function Rich({ text, className }: { text: string; className?: string }) {
   const blocks = parseBlocks(text);
@@ -11,21 +11,17 @@ export function Rich({ text, className }: { text: string; className?: string }) 
     <div className={'rich ' + (className ?? '')}>
       {blocks.map((b, i) => {
         if (b.kind === 'code') return <CodeBlock key={i} code={b.text} compact />;
-        if (b.kind === 'list')
-          return (
-            <ul key={i}>
-              {b.items.map((it, j) => (
-                <li key={j}>{inline(it)}</li>
-              ))}
-            </ul>
-          );
+        if (b.kind === 'list') {
+          const items = b.items.map((it, j) => <li key={j}>{inline(it)}</li>);
+          return b.ordered ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>;
+        }
         return <p key={i}>{inline(b.text)}</p>;
       })}
     </div>
   );
 }
 
-type Block = { kind: 'p'; text: string } | { kind: 'code'; text: string } | { kind: 'list'; items: string[] };
+type Block = { kind: 'p'; text: string } | { kind: 'code'; text: string } | { kind: 'list'; ordered: boolean; items: string[] };
 
 function parseBlocks(text: string): Block[] {
   const out: Block[] = [];
@@ -47,11 +43,12 @@ function parseBlocks(text: string): Block[] {
       out.push({ kind: 'code', text: code.join('\n') });
       continue;
     }
-    if (/^\s*- /.test(line)) {
+    const bullet = [/^\s*- /, /^\s*\d+\. /].find((re) => re.test(line));
+    if (bullet) {
       flush();
       const items: string[] = [];
-      while (i < lines.length && /^\s*- /.test(lines[i])) items.push(lines[i++].replace(/^\s*- /, ''));
-      out.push({ kind: 'list', items });
+      while (i < lines.length && bullet.test(lines[i])) items.push(lines[i++].replace(bullet, ''));
+      out.push({ kind: 'list', ordered: bullet.test('1. '), items });
       continue;
     }
     if (!line.trim()) {

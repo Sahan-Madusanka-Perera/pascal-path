@@ -24,11 +24,11 @@ const mod: UnitModule = {
         {
           kind: 'concept',
           title: 'Computers only understand 0s and 1s',
-          body: `A **program** is a sequence of instructions to solve a problem. But a computer's CPU doesn't understand English — only **machine-level instructions** made of 0s and 1s.
+          body: `A **program** is a sequence of instructions to solve a problem. But a computer's CPU doesn't understand English. It understands only **machine-level instructions** made of 0s and 1s.
 
 That's why programming languages evolved: to make it easier for **humans** to write instructions.`,
         },
-        { kind: 'visual', title: 'The language ladder', body: 'The same instruction at three levels. Tap each level.', visual: 'language-ladder' },
+        { kind: 'visual', title: 'The language ladder', body: 'The same instruction at three levels. Press each level.', visual: 'language-ladder' },
         {
           kind: 'concept',
           title: 'Low-level languages',
@@ -49,7 +49,7 @@ That's why programming languages evolved: to make it easier for **humans** to wr
 - Good: easy to read and write
 - Good: usually **machine independent**
 - Bad: must be **translated** into machine code before running (by a compiler or interpreter)`,
-          callout: { kind: 'tip', text: 'Pascal is a high-level language — excellent for learning structured, procedural programming.' },
+          callout: { kind: 'tip', text: 'Pascal is a high-level language, which makes it good for learning structured, procedural programming.' },
         },
         { kind: 'check', question: 'lang-4' },
       ],
@@ -87,8 +87,8 @@ That's why programming languages evolved: to make it easier for **humans** to wr
         {
           kind: 'concept',
           title: 'Procedural vs declarative',
-          body: `- **Procedural** — describes step by step **HOW** to solve the problem, using statements like \`if\`, \`for\`, \`while\` and procedures. *Pascal is mainly procedural.*
-- **Declarative** — describes **WHAT** result you want; the system decides how. *Common in AI and database thinking.*`,
+          body: `- **Procedural**: describes step by step **HOW** to solve the problem, using statements like \`if\`, \`for\`, \`while\` and procedures. *Pascal is mainly procedural.*
+- **Declarative**: describes **WHAT** result you want; the system decides how. *Common in AI and database thinking.*`,
           callout: { kind: 'mistake', text: "Don't mix them up: procedural = how; declarative = what." },
         },
         { kind: 'check', question: 'par-2' },
@@ -111,7 +111,7 @@ Pascal supports structured programming strongly (procedures, functions, if, loop
       revision: {
         what: 'A paradigm is an approach to programming: procedural (how), declarative (what), structured (top-down, input→process→output) and object-oriented (objects with properties and methods).',
         why: 'Knowing paradigms helps you understand why languages look different and which suits a problem.',
-        mistakes: ['Confusing procedural (how) with declarative (what).', 'Mixing up class (blueprint) and object (a real thing made from it).', 'Calling properties "methods" — properties are data, methods are actions.'],
+        mistakes: ['Confusing procedural (how) with declarative (what).', 'Mixing up class (blueprint) and object (a real thing made from it).', 'Calling properties "methods". Properties are data, methods are actions.'],
         examPoints: ['Pascal is procedural and structured.', 'OOP: class Car → properties (color, speed) and methods (start(), brake()); objects ToyotaCar, BMWCar.', 'Programming languages: Pascal, C, C++. Scripting: JavaScript, PHP.'],
         keyTerms: [
           { term: 'Paradigm', def: 'An approach or style of programming.' },
@@ -156,7 +156,7 @@ Pascal supports structured programming strongly (procedures, functions, if, loop
 
 **Interpreter**
 - Translates and executes **statement by statement**
-- Stops at the error line — **earlier lines have already run**
+- Stops at the error line. **Earlier lines have already run**
 - Translates **every time** you run the program
 - Great for learning: you can quickly test small parts`,
           callout: { kind: 'exam', text: 'Must know: interpreter = statement by statement; compiler = whole program at once.' },
@@ -186,7 +186,7 @@ Pascal supports structured programming strongly (procedures, functions, if, loop
       id: 'lang-1', topic: 'languages', type: 'mcq', difficulty: 'easy', skill: 'concept', exam: true,
       objective: 'Machine language', prompt: 'Machine language is written using…', options: ['English words', 'Mnemonics like MOV and ADD', 'Binary digits (0 and 1)', 'Flowcharts'], answer: 2,
       why: ['That describes high-level languages.', 'That is assembly language.', '', 'Flowcharts are diagrams, not a language.'],
-      hints: ['It is what the CPU understands directly.'], explanation: 'Machine language is binary — 0s and 1s.',
+      hints: ['It is what the CPU understands directly.'], explanation: 'Machine language is binary: 0s and 1s.',
     },
     {
       id: 'lang-2', topic: 'languages', type: 'categorize', difficulty: 'easy', skill: 'concept', exam: true,
@@ -243,7 +243,7 @@ Pascal supports structured programming strongly (procedures, functions, if, loop
       id: 'par-1', topic: 'paradigms', type: 'mcq', difficulty: 'easy', skill: 'concept', exam: true,
       objective: 'Procedural paradigm', prompt: 'Which paradigm describes **step by step how** to solve a problem?', options: ['Declarative', 'Procedural', 'Scripting', 'Object-oriented only'], answer: 1,
       why: ['Declarative describes WHAT, not HOW.', '', 'Scripting is a kind of language, not this paradigm.', 'OOP is organised around objects.'],
-      hints: ['Pascal uses this paradigm.'], explanation: 'Procedural programming gives step-by-step instructions — like Pascal.',
+      hints: ['Pascal uses this paradigm.'], explanation: 'Procedural programming gives step-by-step instructions, like Pascal.',
     },
     {
       id: 'par-2', topic: 'paradigms', type: 'categorize', difficulty: 'practice', skill: 'concept', exam: true,
@@ -336,7 +336,7 @@ Pascal supports structured programming strongly (procedures, functions, if, loop
     {
       id: 'tr-6', topic: 'translators', type: 'mcq', difficulty: 'challenge', skill: 'concept', exam: true,
       objective: 'Choose a translator', prompt: 'A student wants to test small pieces of code quickly while learning. Which translator suits this best, and why?',
-      options: ['A compiler, because it translates the whole program at once', 'An interpreter, because it runs code line by line so small parts can be tested quickly', 'An assembler, because it is fastest', 'None — code can\'t be tested'], answer: 1,
+      options: ['A compiler, because it translates the whole program at once', 'An interpreter, because it runs code line by line so small parts can be tested quickly', 'An assembler, because it is fastest', 'None, code can\'t be tested'], answer: 1,
       why: ['Translating everything first is slower for quick tests.', '', 'An assembler only translates assembly language.', 'Interpreters make testing easy.'],
       hints: ['The tute says one of them is "great for learning".'], explanation: 'Interpreters let you test small parts quickly because they run line by line.',
     },

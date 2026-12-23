@@ -425,6 +425,7 @@
 /* ---------- Playground ---------- */
 .playground {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .playground-toolbar {
@@ -435,10 +436,12 @@
 }
 .playground-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .playground-output {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   align-content: start;
 }
@@ -769,4 +772,54 @@
 }
 .viz-trunc {
   font-size: 0.85rem;
+}
+
+/* ---------- Explain the code ---------- */
+.explain {
+  display: grid;
+  gap: 12px;
+}
+.explain .codeblock-scroll {
+  max-height: 52vh;
+}
+.explain .codeblock-lines {
+  min-width: 0;
+}
+.explain .code-text {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.explain-note {
+  padding: 8px 16px 10px calc(3.2em + 3px);
+  background: rgba(130, 170, 255, 0.18);
+  color: var(--code-text);
+  border-left: 3px solid #82aaff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.explain-note .ic {
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+.explain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.explain-goto {
+  display: flex;
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .playground-toolbar {
+    gap: 6px;
+  }
+  .btn-explain {
+    padding-inline: 10px;
+  }
+  .btn-explain svg {
+    display: none;
+  }
 }

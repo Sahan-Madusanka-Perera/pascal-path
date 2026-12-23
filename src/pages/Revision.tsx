@@ -1,11 +1,13 @@
-import { Check, Search, X } from 'lucide-react';
+import { Check, Search, Telescope, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Icon } from '../components/ui/icons';
 import { Link } from 'react-router-dom';
 import { CodeBlock } from '../components/code/CodeBlock';
+import { Playground } from '../components/code/Playground';
 import { PageHeader } from '../components/ui/primitives';
-import { inline } from '../components/ui/Rich';
+import { inline, Rich } from '../components/ui/Rich';
 import { TOPICS, UNITS } from '../content';
+import { EXTRAS } from '../content/extra';
 import { COMMON_MISTAKES, DIFFERENCES, PATTERNS } from '../content/revision';
 import { useAppState } from '../engine/store';
 
@@ -15,6 +17,7 @@ const TABS = [
   { id: 'differences', label: 'Differences' },
   { id: 'patterns', label: 'Code patterns' },
   { id: 'mistakes', label: 'Common mistakes' },
+  { id: 'extra', label: 'Beyond the syllabus' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -165,6 +168,31 @@ export default function Revision() {
                 </div>
               </div>
               <p className="muted">{inline(m.why)}</p>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {tab === 'extra' && (
+        <div className="stack">
+          <div className="callout callout-tip">
+            <Telescope size={18} className="callout-icon" aria-hidden="true" />
+            <div>
+              <b className="callout-label">Not in the exam</b>
+              Nothing in this tab is in your tute or the O/L syllabus. It is here if you want to see where these ideas lead.
+            </div>
+          </div>
+          {EXTRAS.map((e) => (
+            <section key={e.id} className="card pattern">
+              <h3>{e.title}</h3>
+              <p className="subtle">
+                Builds on{' '}
+                <Link to={`/learn/${e.builds}`} className="small-link">
+                  {TOPICS[e.builds].title}
+                </Link>
+              </p>
+              <Rich text={e.text} />
+              {e.code && <Playground initialCode={e.code} presetInputs={e.inputs} minLines={6} layout="split" />}
             </section>
           ))}
         </div>

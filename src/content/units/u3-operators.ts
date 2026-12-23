@@ -58,7 +58,7 @@ end.
         {
           kind: 'concept',
           title: '/ always gives a real',
-          body: `Even \`10 / 2\` gives \`5.0\` — a **real** — so you can't store the result of \`/\` in an integer variable.
+          body: `Even \`10 / 2\` gives \`5.0\`, which is a **real**, so you can't store the result of \`/\` in an integer variable.
 
 \`\`\`
 avg := total / 3;   { avg must be real }
@@ -128,7 +128,7 @@ end.
         mistakes: ['Storing the result of `/` in an integer.', 'Using `div` or `mod` with real numbers.', 'Forgetting that `*` and `/` happen before `+` and `-`.'],
         examPoints: ['`n mod 2 = 0` means n is even.', '`n mod 10` is the last digit; `n div 10` removes it.', 'Precedence: `* / div mod` before `+ -`.'],
         keyTerms: [
-          { term: 'div', def: 'Integer division — keeps only the whole-number part.' },
+          { term: 'div', def: 'Integer division: keeps only the whole-number part.' },
           { term: 'mod', def: 'The remainder after integer division.' },
           { term: 'Precedence', def: 'The order in which operators are worked out.' },
         ],
@@ -214,15 +214,15 @@ if age <> 18 then ...
         {
           kind: 'concept',
           title: 'Combining conditions',
-          body: `- **and** — TRUE only if **both** conditions are TRUE
-- **or** — TRUE if **at least one** condition is TRUE
-- **not** — reverses: TRUE becomes FALSE, FALSE becomes TRUE`,
+          body: `- **and**: TRUE only if **both** conditions are TRUE
+- **or**: TRUE if **at least one** condition is TRUE
+- **not**: reverses. TRUE becomes FALSE, FALSE becomes TRUE`,
         },
         { kind: 'visual', title: 'Flip the switches', body: 'Change A and B and watch the results light up.', visual: 'truth-table' },
         {
           kind: 'example',
           title: 'AND: can you drive?',
-          body: 'Try age 20 with `true`, then age 16.',
+          body: 'Try age 20 with `true`, then run it again with age 16.\n\nThis program uses `if … then … else`, which you will learn in Unit 4. It picks the first message when the condition is TRUE, and the second when it is FALSE.',
           inputs: ['20', 'true'],
           code: pas`
 program AndExample;
@@ -350,7 +350,7 @@ end.
     },
     {
       id: 'ar-5', topic: 'arithmetic', type: 'spot', difficulty: 'practice', skill: 'coding',
-      objective: '/ gives real', prompt: 'One line causes an error. Click it.',
+      objective: '/ gives real', prompt: 'One line causes an error. Press it.',
       code: pas`
 program Average;
 var
@@ -695,7 +695,7 @@ end.
     unit: 'u3',
     title: 'The Canteen Cashier',
     emoji: 'receipt',
-    story: 'The school canteen\'s calculator broke at lunchtime! Build a cashier program that totals orders, gives change in notes, and checks discounts.',
+    story: 'The school canteen\'s calculator broke at lunchtime. Build a cashier program that totals orders, gives change in notes, and checks discounts.',
     stages: [
       {
         title: 'Total the order',

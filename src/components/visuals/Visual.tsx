@@ -161,7 +161,7 @@ function VariableBox() {
           <div className="big-box-type mono">integer</div>
         </div>
         <p className="vd-caption" aria-live="polite">
-          {i < 0 ? 'A variable is a labelled box. Press Next to run each line.' : old !== null ? `The old value ${old} is replaced by ${value}. The label "score" stays the same.` : `The value ${value} is stored in the box.`}
+          {i < 0 ? 'A variable is a labelled box. Press Next line to run the program one line at a time.' : old !== null ? `The old value ${old} is replaced by ${value}. The label "score" stays the same.` : `The value ${value} is stored in the box.`}
         </p>
         <div className="row">
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setI(Math.min(VAR_STEPS.length - 1, i + 1))} disabled={i >= VAR_STEPS.length - 1}>
@@ -332,7 +332,7 @@ function WriteVsWriteln() {
             ▌
           </span>
         </pre>
-        <p className="subtle wvw-note">The ▌ shows where the next output will appear. `writeln` moves it to a new line; `write` leaves it where it is.</p>
+        <p className="subtle wvw-note">{inline('The ▌ shows where the next output will appear. `writeln` moves it to a new line. `write` leaves it where it is.')}</p>
       </div>
     </div>
   );

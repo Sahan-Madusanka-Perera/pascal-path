@@ -124,6 +124,7 @@ export default function BossBattle() {
               <Rich text={cur.prompt} />
             </div>
             <Playground
+              noExplain
               ref={pg}
               initialCode={cur.starter}
               minLines={Math.max(10, cur.starter.split('\n').length + 3)}
